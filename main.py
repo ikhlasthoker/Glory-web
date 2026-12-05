@@ -1,3 +1,27 @@
+import os
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+# --- RENDER LIVE STATUS KE LIYE DUMMY SERVER ---
+class DummyHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header('Content-type', 'text/html')
+        self.end_headers()
+        self.wfile.write(b"<h1>Bot is Live and Running!</h1>")
+
+    def log_message(self, format, *args):
+        pass  # Logs ko spam hone se bachane ke liye
+
+def run_dummy_server():
+    # Render PORT environment variable deta hai
+    port = int(os.environ.get("PORT", 8080))
+    server = HTTPServer(('0.0.0.0', port), DummyHandler)
+    server.serve_forever()
+
+# Dummy server ko background thread mein start karein
+threading.Thread(target=run_dummy_server, daemon=True).start()
+# -----------------------------------------------
 # -*- coding: utf-8 -*-
 import auto_deps  # Auto-install & bypass missing modules
 # ==============================================================================
