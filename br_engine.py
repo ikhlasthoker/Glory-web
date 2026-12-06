@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-import auto_deps  # Auto-install & bypass missing modules
 # ===================================================================
 #  ZX24 BR RANK GLORY BOT (Create  Invite  Accept  PK  In-Game)
 # ===================================================================
@@ -4446,7 +4445,7 @@ def load_accounts():
 # =========================== MAIN ===========================
 async def main():
     global TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN, GEN_NAME_PREFIX
-    print_colored("ZX24 BR RANK GLORY BOT")
+    print_colored("TZR DEVELOPER")
     loop = asyncio.get_running_loop()
 
     async def _ask(prompt: str) -> str:
